@@ -1,0 +1,32 @@
+{
+  "policyId": "flywt-dev-prd-discovery",
+  "policyVersion": 1,
+  "description": "PRD discovery, DEV only. Approved by Business Owner on 2026-12-21: sandbox test-card payments and holds on approved routes only (DXB-KWI Jazeera Airways; EgyptAir for hold). Payment outcome scenarios vary only the card expiry date. No cancel/refund/delete and no modification of existing shared Admin data without explicit approval. Card details are never written to documents.",
+  "environment": "DEV",
+  "environmentAliases": ["ndc-b2c-frontend-dev-app"],
+  "actionDefinitions": {
+    "SandboxPayment": "financial",
+    "CreateHold": "transaction",
+    "CreateBooking": "transaction"
+  },
+  "defaults": { "*": "Forbidden", "ProductionLike": "Forbidden" },
+  "categories": {
+    "read": { "*": "Allowed" },
+    "mutation": { "SelfCreated": "Allowed", "DedicatedTestData": "Allowed", "Shared": "Approval Required", "Unknown": "Approval Required", "ProductionLike": { "decision": "Forbidden", "absolute": true } },
+    "approval": { "SelfCreated": "Allowed", "Shared": "Approval Required" },
+    "notification": { "*": "Approval Required" },
+    "transaction": { "SelfCreated": "Allowed", "*": "Approval Required", "ProductionLike": { "decision": "Forbidden", "absolute": true } },
+    "financial": { "SelfCreated": "Allowed", "*": "Approval Required", "ProductionLike": { "decision": "Forbidden", "absolute": true } },
+    "privileged": { "*": { "decision": "Forbidden", "absolute": true } }
+  },
+  "actions": {
+    "DELETE": { "SelfCreated": "Approval Required", "Shared": { "decision": "Forbidden", "absolute": true }, "Unknown": { "decision": "Forbidden", "absolute": true } },
+    "CANCEL": { "*": "Approval Required" },
+    "REFUND": { "*": "Approval Required" }
+  },
+  "constraints": {
+    "allowedBookingRoutes": ["DXB-KWI (Jazeera Airways, ancillary journey)", "EgyptAir (successful hold journey)"],
+    "paymentMethod": "Supplied sandbox test card only; vary expiry date only",
+    "bookingLog": "knowledge_base/test_booking_log.md"
+  }
+}

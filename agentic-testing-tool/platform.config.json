@@ -1,0 +1,25 @@
+{
+  "$schema": "./platform_core/tools/platform_paths/platform.config.schema.json",
+  "configVersion": 1,
+  "mode": "installed",
+  "targetRoot": "..",
+  "dataRoot": "platform_core_data",
+  "target": {
+    "testDirs": {},
+    "automationRoot": "tests/e2e",
+    "writeAllowlist": [
+      "tests/e2e/**"
+    ],
+    "readDenylist": [],
+    "detectedStack": {
+      "detectedAt": "2026-12-21T10:50:32.273Z",
+      "ecosystems": [],
+      "frameworks": [],
+      "greenfield": true
+    }
+  },
+  "git": {
+    "mode": "tool-repo",
+    "commitBaseline": true
+  }
+}

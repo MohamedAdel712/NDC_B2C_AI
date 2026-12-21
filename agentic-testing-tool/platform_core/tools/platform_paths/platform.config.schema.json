@@ -1,0 +1,332 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:agentic-ai-testing-platform:platform.config.schema.json",
+  "title": "Agentic AI Testing Platform configuration",
+  "description": "Wiring for an installed platform: where the Tool Root's data lives, which repository is the Target Project, and what the platform may read and write inside it. See pipeline.md §13 and platform_core/tools/platform_paths/README.md.",
+  "type": "object",
+  "required": [
+    "configVersion"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Editor hint. Ignored by the resolver."
+    },
+    "configVersion": {
+      "const": 1,
+      "description": "Schema version. A value this build does not support is a hard error, never a best-effort read."
+    },
+    "mode": {
+      "enum": [
+        "installed",
+        "self-hosted"
+      ],
+      "default": "installed",
+      "description": "'installed' — the tool folder sits inside a separate Target Project. 'self-hosted' — the platform tests its own repository (targetRoot === toolRoot); used by this repo's examples/ fixture."
+    },
+    "targetRoot": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The Target Project's root, relative to THIS FILE's directory (absolute permitted for a detached install). Required when mode is 'installed'; never inferred at runtime. Typically \"..\".",
+      "examples": [
+        "..",
+        "../..",
+        "C:/work/my-app"
+      ]
+    },
+    "dataRoot": {
+      "type": "string",
+      "default": "platform_core_data",
+      "description": "Where every process artifact lives, relative to the Tool Root. Must resolve inside the Tool Root.",
+      "examples": [
+        "platform_core_data",
+        "examples/ndc/platform_core_data"
+      ]
+    },
+    "automation": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The one authoritative automation project and, optionally, how it is built and run. OPTIONAL: there is NO default — when projectRoot is absent every stage that does not touch automation code works, and automation operations refuse with AUTOMATION_ROOT_NOT_CONFIGURED. Choose it with `agentic-testing init --automation-root <path>` / `--new-automation-root <path>` or `agentic-testing automation-root set`. Its identity is kept separately: the shared, path-free <dataRoot>/automation_identity.json plus Git-ignored <dataRoot>/.local/ state (or the legacy <dataRoot>/automation_root.json). install and upgrade never change this block, and platform.config.local.json may not override it (use `automation-root set-local`).",
+      "properties": {
+        "projectRoot": {
+          "type": "string",
+          "description": "Relative to THIS FILE's directory (absolute permitted). Must not overlap the Tool Root. AGENTIC_TESTING_AUTOMATION_ROOT overrides it for one process but is validated and identity-checked exactly like this value; a location different from the recorded one is refused until confirmed.",
+          "examples": [
+            "../my-automation-project",
+            "C:/work/my-automation-project"
+          ]
+        },
+        "framework": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "OPTIONAL project declaration of the automation framework. Recorded configuration, not a claim that the platform integrates with it. Absent: the Framework Decision Gate (automation-skill §31) asks, as before.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Free-form framework id chosen by the project.",
+              "examples": [
+                "shaft",
+                "playwright",
+                "cypress",
+                "pytest"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "examples": [
+                "java",
+                "typescript",
+                "python"
+              ]
+            },
+            "buildTool": {
+              "type": "string",
+              "examples": [
+                "maven",
+                "npm",
+                "gradle"
+              ]
+            },
+            "profile": {
+              "enum": [
+                "shaft-java-ui",
+                null
+              ],
+              "description": "A generation profile the platform defines. 'shaft-java-ui' applies automation-skill §8 (Java/SHAFT UI structure). Absent: §8 applies only to an Automation Root that already follows §8.1 (brownfield)."
+            },
+            "standards": {
+              "type": "string",
+              "description": "The project's automation standards file, relative to the data root.",
+              "examples": [
+                "knowledge_base/automation_framework.md"
+              ]
+            }
+          }
+        },
+        "commands": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "OPTIONAL project defaults for running the suite. A run's Automation Summary (Execution Instructions) still wins for that run.",
+          "properties": {
+            "test": {
+              "type": "string",
+              "description": "Default command to run the automation suite, from the Automation Root.",
+              "examples": [
+                "mvn -q test",
+                "npx playwright test"
+              ]
+            }
+          }
+        },
+        "placement": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "OPTIONAL explicit placement of NEW automation files, relative to the Automation Root. Highest precedence, above an approved framework profile and the detected existing structure (automation_lifecycle/placement.js). Absent: placement comes from the profile or the existing structure, and is asked when neither settles it. Tokens: {app} {App} {appArea} {module} {Module} {modulePath} {Name} {name}. null marks a kind as not used by this project.",
+          "properties": {
+            "page": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "examples": [
+                "src/pages/{modulePath}/{Name}Page.ts"
+              ]
+            },
+            "locator": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "test": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "examples": [
+                "tests/{module}/{name}.spec.ts"
+              ]
+            },
+            "testData": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "examples": [
+                "tests/data/{module}/{name}.json"
+              ]
+            },
+            "helper": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the platform may do inside the Target Project (pipeline.md §13.2-§13.4). All paths are relative to targetRoot.",
+      "properties": {
+        "testDirs": {
+          "type": "object",
+          "description": "Detected or declared test directories by kind. Written by `agentic-testing init` from detectTestDirs().",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "examples": [
+            {
+              "e2e": "tests/e2e",
+              "integration": null,
+              "unit": null
+            }
+          ]
+        },
+        "automationRoot": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The single directory generated automation is written to. Required whenever writeAllowlist is non-empty.",
+          "examples": [
+            "tests/e2e",
+            "src/test/java",
+            "cypress/e2e"
+          ]
+        },
+        "writeAllowlist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Glob patterns the platform may write. FAIL-CLOSED: empty or absent means the platform writes nothing to the Target Project and Stage 5 generates inside platform_core_data/ instead. Supports **, * and ?.",
+          "examples": [
+            [
+              "tests/e2e/**",
+              "playwright.config.ts"
+            ]
+          ]
+        },
+        "readDenylist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional never-read patterns. MERGED WITH, never replacing, the non-overridable built-in list (.env*, **/credentials*.json, **/secrets*, **/*.pem, **/*.key, **/.aws/**, **/id_rsa*)."
+        },
+        "detectedStack": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Cached result of the last detection. Advisory only — a stage re-detects rather than trusting this.",
+          "additionalProperties": true,
+          "properties": {
+            "detectedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "ecosystems": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "frameworks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "greenfield": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "git": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Which repository the automation lifecycle's git operations act on (pipeline.md §12.4).",
+      "properties": {
+        "mode": {
+          "enum": [
+            "tool-repo",
+            "host-repo",
+            "off"
+          ],
+          "default": "tool-repo",
+          "description": "'tool-repo' (default) — the tool folder is its own nested git repository, so no commit ever lands in the host's history. 'host-repo' — commit artifacts into the Target Project's repository (restricted to paths under dataRoot). 'off' — no git; the platform runs filesystem-only and says so."
+        },
+        "commitBaseline": {
+          "type": "boolean",
+          "default": true,
+          "description": "When false, an approved merge writes baseline files but stages and commits nothing, leaving the commit to a human."
+        }
+      }
+    },
+    "environments": {
+      "type": "object",
+      "description": "OPTIONAL environment NAMES the project uses (e.g. stg, qa). Addresses stay in run configuration; secrets stay in credentials/env.",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "uniqueItems": true,
+      "default": [],
+      "description": "OPTIONAL domain extensions to enable, by name. Absent or empty: none. The general core provides no extension, so any name listed here is reported as unknown (doctor) and ignored; a distribution that ships an extension registers its name in platform_paths/projectConfig.js (KNOWN_EXTENSIONS). An extension is never enabled implicitly."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "installed"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "targetRoot"
+        ],
+        "properties": {
+          "targetRoot": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

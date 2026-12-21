@@ -1,0 +1,228 @@
+{
+  "manifestVersion": 1,
+  "installedAt": "2026-12-21T10:50:32.273Z",
+  "toolDir": "agentic-testing-tool",
+  "targetRoot": "/mnt/data/FlyWT-Agentic-QA",
+  "toolRoot": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool",
+  "mode": "greenfield",
+  "gitMode": "tool-repo",
+  "framework": null,
+  "automationRoot": "tests/e2e",
+  "installOptions": {
+    "mcp": false,
+    "context7": true,
+    "skills": "all"
+  },
+  "operations": [
+    {
+      "op": "copy-dir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core",
+      "from": "/mnt/data/agentic-ai-testing-platform-main/platform_core"
+    },
+    {
+      "op": "copy-dir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/workflows_and_pipelines",
+      "from": "/mnt/data/agentic-ai-testing-platform-main/workflows_and_pipelines"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/runs"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/modules"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/business_rules"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/lessons_learned"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/browser/screens"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/browser/components"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/credentials"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/requirements/user_stories"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/requirements/features"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/requirements/epics"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/requirements/bugs"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/requirements/specifications"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/api/postman"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/api/swagger"
+    },
+    {
+      "op": "mkdir",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/diagrams"
+    },
+    {
+      "op": "write-template",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/PRD.md",
+      "template": "PRD.md",
+      "sha256": "d953fbf689eaad9e195df656036d338310f44eb716ae7267ae37899d3b1c8b01"
+    },
+    {
+      "op": "write-template",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/PRD_UserStories.md",
+      "template": "PRD_UserStories.md",
+      "sha256": "ecbf7bbc07ac37cf5a7590436a2e39ffcb86846b61b5b63eeb81a3af493635d6"
+    },
+    {
+      "op": "write-template",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/run_configuration.md",
+      "template": "run_configuration.md",
+      "sha256": "3779050cbc2d325af8ca0ee4d6fbf0dcdbbd03c63ccc091fac5b73e6d4403a1e"
+    },
+    {
+      "op": "write-template",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/architecture.md",
+      "template": "architecture.md",
+      "sha256": "9616876b867b5a1ee2a6768db1cf8fb88ba0fb49d9555a9edc6eb65814dd0346"
+    },
+    {
+      "op": "write-template",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/glossary.md",
+      "template": "glossary.md",
+      "sha256": "c19036978575623513fe9840749bc58b658ed417d61fb0a9a16c2e16d0fbe554"
+    },
+    {
+      "op": "write-template",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/onboarding.md",
+      "template": "onboarding.md",
+      "sha256": "22134d3a114df7168fb85dd2d7cf6e90b2aa302ac0de64194d14a1967f90dc00"
+    },
+    {
+      "op": "write-template",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/automation_framework.md",
+      "template": "automation_framework.md",
+      "sha256": "1fe2f62722499d3cd9381c3a26d5d73fdb230b1ddeb6243ac838920c45231dd7"
+    },
+    {
+      "op": "write-template",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/reference_automation_project.md",
+      "template": "reference_automation_project.md",
+      "sha256": "a829ad84924099ff0c508b4dbcadce197d67b86002d31e80b1a781dc65017cc8"
+    },
+    {
+      "op": "write-template",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/stack.md",
+      "template": "stack.md",
+      "sha256": "e77025b4706a803c374bb9728965b5bc3e4a9df67cc72eb34bc095d3b7aca75c"
+    },
+    {
+      "op": "write-template",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/credentials/credentials.template.json",
+      "template": "credentials.template.json",
+      "sha256": "08531bc0469c6eca3cd80ad29758c662fa1b075b3492ff791f0dac48070b6355"
+    },
+    {
+      "op": "write-file",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform_core_data/knowledge_base/credentials/.gitignore",
+      "sha256": "ac77c414c9edb6227f293914643281d7b73d3d7f1e79b86cfc380ba1c8525f0a"
+    },
+    {
+      "op": "write-config",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/platform.config.json",
+      "sha256": "07b59e754cceb680922471b1be9ce4b873e20fb20adf2b87de696ce7a7513f02"
+    },
+    {
+      "op": "copy-file",
+      "path": "/mnt/data/FlyWT-Agentic-QA/.claude/skills/project-context-skill/SKILL.md",
+      "sha256": "2f5e21c24eeb39de88010494e6c0f17349131af0a2859c6bceec1c1ea2205024"
+    },
+    {
+      "op": "copy-file",
+      "path": "/mnt/data/FlyWT-Agentic-QA/.claude/skills/explorer-skill/SKILL.md",
+      "sha256": "7ed349f06572b6aee7fc0dc2c7e4a3aadf26e4754fb1693ff43619d2dcfa838d"
+    },
+    {
+      "op": "copy-file",
+      "path": "/mnt/data/FlyWT-Agentic-QA/.claude/skills/test-design-skill/SKILL.md",
+      "sha256": "b8388a10c7ffff64aaa9eb40aeca0d45ed3c5fdeca305af1e97887bbca7f684d"
+    },
+    {
+      "op": "copy-file",
+      "path": "/mnt/data/FlyWT-Agentic-QA/.claude/skills/manual-execution-skill/SKILL.md",
+      "sha256": "6ef690df56b1edbb5331c74a3cae7c97d4b29e18d8016ea3586575f029fe8795"
+    },
+    {
+      "op": "copy-file",
+      "path": "/mnt/data/FlyWT-Agentic-QA/.claude/skills/automation-skill/SKILL.md",
+      "sha256": "b14738962d4f6bbdb95d4c9ecd92fa8a584f72809877b38621c0ec36e240783d"
+    },
+    {
+      "op": "copy-file",
+      "path": "/mnt/data/FlyWT-Agentic-QA/.claude/skills/automation-execution-skill/SKILL.md",
+      "sha256": "45059ef2e26bf5a3266cce1367f6bfd2e3c6da73f791f72cda750cf04cad93d5"
+    },
+    {
+      "op": "copy-file",
+      "path": "/mnt/data/FlyWT-Agentic-QA/.claude/skills/self-healing-skill/SKILL.md",
+      "sha256": "5cf3f81c2c787d386c23b0175fb896586db3e41fe4891adde1af19df8f33d486"
+    },
+    {
+      "op": "copy-file",
+      "path": "/mnt/data/FlyWT-Agentic-QA/.claude/skills/reporting-skill/SKILL.md",
+      "sha256": "d7ea72b143bf16e1f1f36654f13a928ec96b2d44f9c80f7026b5373c81524d41"
+    },
+    {
+      "op": "write-file",
+      "path": "/mnt/data/FlyWT-Agentic-QA/.gitignore",
+      "sha256": "f3a29865a532c1f5de80d601adaa730ab309a31def1274e11bb5c916a453b152"
+    },
+    {
+      "op": "write-file",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool/.gitignore",
+      "sha256": "20be0bd82164124b6a231c85869c914006338e2f84aca1a6b54fd6a45b34f3dc"
+    },
+    {
+      "op": "git-init",
+      "path": "/mnt/data/FlyWT-Agentic-QA/agentic-testing-tool"
+    }
+  ],
+  "hostFilesTouched": [
+    "/mnt/data/FlyWT-Agentic-QA/.claude/skills/project-context-skill/SKILL.md",
+    "/mnt/data/FlyWT-Agentic-QA/.claude/skills/explorer-skill/SKILL.md",
+    "/mnt/data/FlyWT-Agentic-QA/.claude/skills/test-design-skill/SKILL.md",
+    "/mnt/data/FlyWT-Agentic-QA/.claude/skills/manual-execution-skill/SKILL.md",
+    "/mnt/data/FlyWT-Agentic-QA/.claude/skills/automation-skill/SKILL.md",
+    "/mnt/data/FlyWT-Agentic-QA/.claude/skills/automation-execution-skill/SKILL.md",
+    "/mnt/data/FlyWT-Agentic-QA/.claude/skills/self-healing-skill/SKILL.md",
+    "/mnt/data/FlyWT-Agentic-QA/.claude/skills/reporting-skill/SKILL.md",
+    "/mnt/data/FlyWT-Agentic-QA/.gitignore"
+  ],
+  "notes": [
+    "Automation Root: NOT configured. Every stage that does not write automation code works; automation operations refuse with AUTOMATION_ROOT_NOT_CONFIGURED until you run `agentic-testing automation-root set --path <existing project>` (or `--new <folder>`). Install never picks a folder for you.",
+    "Greenfield: no existing test suite was found. The pipeline will scaffold test INFRASTRUCTURE only — the test directory, the framework config, and one example smoke test. It never scaffolds the application (pipeline.md §13.6)."
+  ],
+  "warnings": []
+}

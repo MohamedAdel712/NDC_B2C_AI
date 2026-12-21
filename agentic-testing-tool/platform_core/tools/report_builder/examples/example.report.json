@@ -1,0 +1,294 @@
+{
+  "title": "QA Execution Report",
+  "documentTitle": "Customer Module - QA Execution Report",
+  "statusPill": "COMPLETE",
+  "statusPillTone": "neutral",
+  "outcomeVerdict": "failures",
+  "meta": {
+    "fields": [
+      {
+        "label": "Scope",
+        "value": "Customer module - Update Customer (US-1001), 12 test cases"
+      },
+      [
+        {
+          "label": "Coverage",
+          "value": "12 test cases executed (9 passed, 2 failed, 1 blocked) across Create, Update, and Search."
+        },
+        {
+          "label": "Description",
+          "value": "Manual Execution of the approved Stage 3 suite against staging; surfaced 2 defects."
+        }
+      ]
+    ],
+    "runFields": [
+      [
+        {
+          "label": "Module",
+          "value": "customer"
+        },
+        {
+          "label": "Environment",
+          "value": "staging"
+        },
+        {
+          "label": "Execution Mode",
+          "value": "Headed"
+        }
+      ],
+      {
+        "label": "Started",
+        "value": "2026-09-06 09:15:00 UTC"
+      },
+      {
+        "label": "Ended",
+        "value": "2026-09-06 11:02:00 UTC"
+      },
+      {
+        "label": "Status",
+        "value": "COMPLETE"
+      }
+    ]
+  },
+  "summary": {
+    "duration": "1h 47m 00s"
+  },
+  "testCases": {
+    "searchPlaceholder": "Search by ID, title, screen...",
+    "categories": [
+      {
+        "key": "positive",
+        "name": "Positive",
+        "cases": [
+          {
+            "id": "TC-CUSTOMER-POS-01",
+            "title": "Verify an authorised user can update an customer's commercial name",
+            "status": "PASS",
+            "rows": [
+              {
+                "label": "Screen",
+                "value": "Customer > Edit"
+              },
+              {
+                "label": "Expected",
+                "value": "Success toast shown; the grid reflects the new name after refresh."
+              },
+              {
+                "label": "Actual",
+                "value": "Success toast shown; grid reflected the new name."
+              }
+            ],
+            "evidence": "Audit row written at 09:22 UTC (customer_audit, id 88213).",
+            "detail": {
+              "preconditions": "An active customer exists and the user holds the Customer.Update permission.",
+              "steps": [
+                "Open Customer > Search and select an active customer.",
+                "Change Commercial Name to a new unique value.",
+                "Save."
+              ],
+              "expected": "HTTP 200; success toast; the updated name persists after a grid refresh.",
+              "priority": "P1",
+              "tags": [
+                "smoke",
+                "regression"
+              ]
+            },
+            "assertions": [
+              {
+                "assertion": "Update is accepted",
+                "expected": "HTTP 200",
+                "actual": "HTTP 200",
+                "check": "equals",
+                "result": "pass"
+              },
+              {
+                "assertion": "Success toast is shown",
+                "expected": "success toast",
+                "actual": "Success toast: \"Customer updated successfully\"",
+                "check": "present",
+                "result": "pass"
+              },
+              {
+                "assertion": "New name persists after a grid refresh",
+                "expected": "Commercial Name = QA Travel Ltd",
+                "actual": "Commercial Name = QA Travel Ltd",
+                "check": "equals",
+                "result": "pass"
+              }
+            ]
+          },
+          {
+            "id": "TC-CUSTOMER-POS-02",
+            "title": "Verify the Update API persists the change",
+            "status": "FAIL",
+            "rows": [
+              {
+                "label": "Endpoint Name",
+                "value": "UpdateCustomer"
+              },
+              {
+                "label": "Expected",
+                "value": "HTTP 200 and the response echoes the submitted commercialName."
+              },
+              {
+                "label": "Actual",
+                "value": "HTTP 200 but commercialName is echoed unchanged."
+              }
+            ],
+            "evidence": "Live response captured 2026-09-06 09:41 UTC.",
+            "exchanges": [
+              {
+                "label": "Attempt 1 of 1 - UpdateCustomer",
+                "request": {
+                  "line": "PUT to https://staging.example.internal/api/v1/customers/4821",
+                  "headers": [
+                    {
+                      "name": "Authorization",
+                      "redacted": true
+                    },
+                    {
+                      "name": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"customerId\": 4821,\n  \"commercialName\": \"Nile Travel Updated\"\n}"
+                },
+                "response": {
+                  "line": "Status code 200",
+                  "body": "{\n  \"customerId\": 4821,\n  \"commercialName\": \"Nile Travel\"\n}"
+                },
+                "notes": [
+                  "Response headers were not captured for this call."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "validation",
+        "name": "Validation",
+        "cases": [
+          {
+            "id": "TC-CUSTOMER-VAL-01",
+            "title": "Verify a blank commercial name is rejected",
+            "status": "PASS",
+            "rows": [
+              {
+                "label": "Expected",
+                "value": "Inline validation message; Save stays disabled."
+              },
+              {
+                "label": "Actual",
+                "value": "Inline validation message shown; Save disabled."
+              }
+            ],
+            "assertions": [
+              {
+                "assertion": "Inline validation message",
+                "expected": "Commercial Name is required",
+                "actual": "Commercial Name is required",
+                "check": "equals",
+                "result": "pass"
+              },
+              {
+                "assertion": "Save stays disabled",
+                "expected": "Save disabled",
+                "actual": "Save disabled",
+                "check": "equals",
+                "result": "pass"
+              }
+            ]
+          },
+          {
+            "id": "TC-CUSTOMER-VAL-02",
+            "title": "Verify a duplicate tax number is rejected",
+            "status": "BLOCKED",
+            "rows": [
+              {
+                "label": "Blocker",
+                "value": "No second customer with a known tax number exists on staging."
+              }
+            ],
+            "evidence": "Test-data gap recorded in the run's blockers log."
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "type": "findings",
+      "title": "Findings",
+      "badges": [
+        {
+          "value": 1,
+          "label": "Defects",
+          "tone": "blocked"
+        },
+        {
+          "value": 1,
+          "label": "Blockers",
+          "tone": "accent"
+        }
+      ],
+      "items": [
+        {
+          "kind": "Defect",
+          "tone": "blocked",
+          "body": "UpdateCustomer returns HTTP 200 for a commercialName change but persists the previous value, so the caller cannot tell the write was dropped.",
+          "refs": "(TC-CUSTOMER-POS-02)",
+          "fields": [
+            {
+              "label": "Field",
+              "value": "commercialName"
+            },
+            {
+              "label": "Expected value",
+              "value": "\"Nile Travel Updated\""
+            },
+            {
+              "label": "Impact",
+              "value": "Any client trusting the 200 will show a stale customer name until the next full reload.",
+              "mono": false
+            }
+          ],
+          "evidence": "Live UpdateCustomer response, 2026-09-06 09:41 UTC."
+        },
+        {
+          "kind": "Blocker",
+          "tone": "accent",
+          "body": "TC-CUSTOMER-VAL-02 could not run: staging holds no second customer with a known tax number to duplicate.",
+          "refs": "(TC-CUSTOMER-VAL-02)"
+        }
+      ]
+    },
+    {
+      "type": "cleanup",
+      "title": "Cleanup / follow-up",
+      "heading": "Records left behind this run (1):",
+      "items": [
+        {
+          "label": "Needs revert",
+          "ref": "CUSTOMER-4821",
+          "refIn": "TC-CUSTOMER-POS-01",
+          "body": "Commercial name changed to \"Nile Travel Updated\" on staging and not reverted."
+        }
+      ]
+    },
+    {
+      "type": "notes",
+      "title": "Notes",
+      "blocks": [
+        "Negative lockout/brute-force cases were skipped by the shared-environment default and marked Deferred.",
+        {
+          "kind": "ul",
+          "items": [
+            "Execution Mode: Headed",
+            "Debug Mode: Off"
+          ]
+        }
+      ]
+    }
+  ]
+}

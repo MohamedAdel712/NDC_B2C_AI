@@ -1,0 +1,4 @@
+# >>> agentic-ai-testing-platform >>>
+# The testing platform versions its own artifacts in a nested repository.
+agentic-testing-tool/
+# <<< agentic-ai-testing-platform <<<

@@ -1,0 +1,10 @@
+# >>> agentic-ai-testing-platform >>>
+# Testing platform — local version state (verified release copies and history).
+.versions/
+.version-state.json
+# Sheen Knowledge MCP — each user's own access token (platform_core/tools/mcp/sheen_token).
+/sheen-knowledge.local.json
+# <<< agentic-ai-testing-platform <<<
+
+# FlyWT local secrets
+platform_core_data/knowledge_base/credentials/credentials.json

@@ -1,0 +1,65 @@
+{
+  "policyId": "starter-policy",
+  "policyVersion": 1,
+  "description": "Conservative starting policy. Copy to platform_core_data/knowledge_base/execution_safety_policy.json, set the environment it governs, declare the project's own high-risk actions under actionDefinitions (each mapped to a category such as transaction or financial), and have a named human review every rule before the first live run.",
+  "environment": "QA",
+  "environmentAliases": [],
+  "actionDefinitions": {},
+  "defaults": {
+    "*": "Forbidden",
+    "ProductionLike": "Forbidden"
+  },
+  "categories": {
+    "read": {
+      "*": "Allowed"
+    },
+    "mutation": {
+      "SelfCreated": "Allowed",
+      "DedicatedTestData": "Allowed",
+      "Shared": "Approval Required",
+      "Unknown": "Approval Required",
+      "ProductionLike": {
+        "decision": "Forbidden",
+        "absolute": true
+      }
+    },
+    "approval": {
+      "SelfCreated": "Allowed",
+      "Shared": "Approval Required"
+    },
+    "notification": {
+      "*": "Approval Required"
+    },
+    "transaction": {
+      "*": {
+        "decision": "Forbidden",
+        "absolute": true
+      }
+    },
+    "financial": {
+      "*": {
+        "decision": "Forbidden",
+        "absolute": true
+      }
+    },
+    "privileged": {
+      "*": {
+        "decision": "Forbidden",
+        "absolute": true
+      }
+    }
+  },
+  "actions": {
+    "DELETE": {
+      "SelfCreated": "Approval Required",
+      "Shared": {
+        "decision": "Forbidden",
+        "absolute": true
+      },
+      "Unknown": {
+        "decision": "Forbidden",
+        "absolute": true
+      }
+    }
+  }
+}
